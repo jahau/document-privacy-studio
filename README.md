@@ -158,8 +158,7 @@ format, `4` the file could not be inspected.
 [`examples/reports/`](examples/reports) their reports in all three formats. They are generated in
 code by [`crates/fixtures`](crates/fixtures/src/lib.rs); the people are historical figures used as
 obviously fictional sample data, and organisations and hosts use `example` names. The files are
-minimal packages built for the inspector, stored without compression so they are byte-identical on
-every platform; office applications may ask to repair some of them.
+minimal packages built for the inspector, stored without compression; office applications may ask to repair some of them.
 
 ## Report format
 

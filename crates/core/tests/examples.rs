@@ -26,11 +26,38 @@ fn check_file(path: PathBuf, expected: &[u8]) {
     );
 }
 
+/// Entry names and uncompressed contents, in archive order. The ZIP container
+/// bytes themselves can differ by platform (for example in the stored file
+/// attributes), so demo documents are compared by content.
+fn entries(bytes: &[u8]) -> Vec<(String, Vec<u8>)> {
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(bytes)).expect("valid zip");
+    (0..zip.len())
+        .map(|i| {
+            let mut f = zip.by_index(i).expect("entry");
+            let mut content = Vec::new();
+            std::io::Read::read_to_end(&mut f, &mut content).expect("read entry");
+            (f.name().expect("entry name").into_owned(), content)
+        })
+        .collect()
+}
+
 #[test]
 fn demo_documents_and_reports_are_up_to_date() {
+    let update = std::env::var_os("UPDATE_EXAMPLES").is_some();
     for (name, bytes) in document_privacy_fixtures::demo_documents() {
-        check_file(repo().join("examples/documents").join(name), &bytes);
-        let report = inspect_bytes(name, &bytes, &Limits::default());
+        let path = repo().join("examples/documents").join(name);
+        if update {
+            std::fs::create_dir_all(path.parent().expect("parent")).expect("create dir");
+            std::fs::write(&path, &bytes).expect("write example");
+        }
+        let committed = std::fs::read(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+        assert!(
+            entries(&committed) == entries(&bytes),
+            "{} is out of date; run UPDATE_EXAMPLES=1 cargo test -p document-privacy-core --test examples",
+            path.display()
+        );
+        // Reports describe the committed files, so their size and hash match on every platform.
+        let report = inspect_bytes(name, &committed, &Limits::default());
         let reports = repo().join("examples/reports");
         check_file(
             reports.join(format!("{name}.json")),
