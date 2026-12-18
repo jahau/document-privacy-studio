@@ -28,17 +28,26 @@ fn check_file(path: PathBuf, expected: &[u8]) {
 
 /// Entry names and uncompressed contents, in archive order. The ZIP container
 /// bytes themselves can differ by platform (for example in the stored file
-/// attributes), so demo documents are compared by content.
+/// attributes), so demo documents are compared by content. Embedded ZIP
+/// packages, such as a workbook inside a presentation, are expanded the same
+/// way.
 fn entries(bytes: &[u8]) -> Vec<(String, Vec<u8>)> {
     let mut zip = zip::ZipArchive::new(std::io::Cursor::new(bytes)).expect("valid zip");
-    (0..zip.len())
-        .map(|i| {
-            let mut f = zip.by_index(i).expect("entry");
-            let mut content = Vec::new();
-            std::io::Read::read_to_end(&mut f, &mut content).expect("read entry");
-            (f.name().expect("entry name").into_owned(), content)
-        })
-        .collect()
+    let mut out = Vec::new();
+    for i in 0..zip.len() {
+        let mut f = zip.by_index(i).expect("entry");
+        let mut content = Vec::new();
+        std::io::Read::read_to_end(&mut f, &mut content).expect("read entry");
+        let name = f.name().expect("entry name").into_owned();
+        if content.starts_with(b"PK\x03\x04") {
+            for (inner, inner_content) in entries(&content) {
+                out.push((format!("{name}!/{inner}"), inner_content));
+            }
+        } else {
+            out.push((name, content));
+        }
+    }
+    out
 }
 
 #[test]
@@ -56,7 +65,8 @@ fn demo_documents_and_reports_are_up_to_date() {
             "{} is out of date; run UPDATE_EXAMPLES=1 cargo test -p document-privacy-core --test examples",
             path.display()
         );
-        // Reports describe the committed files, so their size and hash match on every platform.
+        // Reports describe the committed files, so their size and hash match on
+        // every platform.
         let report = inspect_bytes(name, &committed, &Limits::default());
         let reports = repo().join("examples/reports");
         check_file(
