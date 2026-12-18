@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document Privacy Studio</title>
+  </head>
+  <body>
+    <header class="toolbar">
+      <div class="brand">
+        <h1>Document Privacy Studio</h1>
+        <p>Local, read-only inspection of document metadata</p>
+      </div>
+      <div class="actions">
+        <button id="open" type="button" class="primary" aria-keyshortcuts="Control+O">Open document…</button>
+        <div class="export" role="group" aria-label="Export report">
+          <span class="export-label">Export report:</span>
+          <button type="button" data-export="html" disabled>HTML</button>
+          <button type="button" data-export="markdown" disabled>Markdown</button>
+          <button type="button" data-export="json" disabled>JSON</button>
+        </div>
+      </div>
+    </header>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <main>
+      <section id="empty" class="drop-zone" aria-labelledby="empty-title">
+        <h2 id="empty-title">Inspect a document before you share it</h2>
+        <p>Drop a DOCX, XLSX, PPTX or ODT file on this window, or choose <strong>Open document…</strong> (Ctrl+O).</p>
+        <p>
+          The file is opened read-only and never changed. Nothing leaves this computer: the app makes no network
+          requests, and macros, scripts and embedded objects are never run or opened.
+        </p>
+      </section>
+      <div id="content"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

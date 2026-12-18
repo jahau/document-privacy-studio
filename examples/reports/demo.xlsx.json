@@ -1,0 +1,268 @@
+{
+  "$schema": "https://github.com/jahau/document-privacy-studio/schemas/inspection-report-v1.schema.json",
+  "schema_version": "1.0",
+  "tool": {
+    "name": "document-privacy-studio",
+    "version": "0.1.0"
+  },
+  "document": {
+    "file_name": "demo.xlsx",
+    "size_bytes": 9231,
+    "sha256": "b65a9ff1ce08ca4a8aaaf7900d4962b370d3cfffedf937a262bb8201de5a4cd5",
+    "format": "xlsx",
+    "format_label": "Excel workbook"
+  },
+  "status": "complete",
+  "checks": [
+    {
+      "id": "people",
+      "label": "People and identities",
+      "status": "inspected",
+      "findings": 3
+    },
+    {
+      "id": "properties",
+      "label": "Document properties",
+      "status": "inspected",
+      "findings": 4
+    },
+    {
+      "id": "comments",
+      "label": "Comments",
+      "status": "inspected",
+      "findings": 1
+    },
+    {
+      "id": "tracked_changes",
+      "label": "Tracked changes",
+      "status": "inspected",
+      "findings": 0
+    },
+    {
+      "id": "external_references",
+      "label": "External references",
+      "status": "inspected",
+      "findings": 2
+    },
+    {
+      "id": "embedded_objects",
+      "label": "Embedded objects",
+      "status": "inspected",
+      "findings": 0
+    },
+    {
+      "id": "macros",
+      "label": "Macros and scripts",
+      "status": "inspected",
+      "findings": 0
+    },
+    {
+      "id": "hidden_content",
+      "label": "Hidden and easily overlooked content",
+      "status": "inspected",
+      "findings": 1
+    },
+    {
+      "id": "archive",
+      "label": "Archive structure",
+      "status": "inspected",
+      "findings": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "ooxml.core.creator",
+      "check": "people",
+      "title": "Author",
+      "explanation": "The author field in the document properties. Office applications usually fill it from the user name or account of whoever created the file, and keep it when the file is copied or reused as a template.",
+      "value": "Grace Hopper",
+      "locations": [
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "id": "ooxml.core.last_modified_by",
+      "check": "people",
+      "title": "Last modified by",
+      "explanation": "The name stored as the last person to save the document. It is updated on every save and can differ from the author.",
+      "value": "Alan Turing",
+      "locations": [
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "id": "ooxml.app.company",
+      "check": "people",
+      "title": "Company or organisation",
+      "explanation": "An organisation name in the extended document properties, usually taken from the application's or operating system's registration settings.",
+      "value": "Example Computing Lab",
+      "locations": [
+        "docProps/app.xml"
+      ]
+    },
+    {
+      "id": "ooxml.core.revision",
+      "check": "properties",
+      "title": "Revision number",
+      "explanation": "A counter that some applications increase on every save. It hints at how often the document was edited.",
+      "value": "3",
+      "locations": [
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "id": "ooxml.core.dates",
+      "check": "properties",
+      "title": "Creation, modification and print dates",
+      "explanation": "Timestamps in the document properties. They are set by the application and can reveal when and in which time zone a document was worked on.",
+      "items": [
+        {
+          "label": "Created",
+          "value": "2026-03-01T09:15:00Z"
+        },
+        {
+          "label": "Modified",
+          "value": "2026-03-04T16:40:00Z"
+        }
+      ],
+      "locations": [
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "id": "ooxml.core.descriptive",
+      "check": "properties",
+      "title": "Title, subject and other descriptive properties",
+      "explanation": "Descriptive properties such as title, subject, keywords, category and status. They are not shown in the document body and may have been inherited from a template or an older version of the file.",
+      "items": [
+        {
+          "label": "Title",
+          "value": "Quarterly figures (demo)"
+        },
+        {
+          "label": "Subject",
+          "value": "Synthetic demo workbook"
+        },
+        {
+          "label": "Keywords",
+          "value": "demo"
+        }
+      ],
+      "locations": [
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "id": "ooxml.app.application",
+      "check": "properties",
+      "title": "Application and version",
+      "explanation": "The application, and often its exact version, that last saved the document.",
+      "value": "Example Office Sheets 1.0",
+      "locations": [
+        "docProps/app.xml"
+      ]
+    },
+    {
+      "id": "ooxml.comments",
+      "check": "comments",
+      "title": "Comments",
+      "explanation": "Comments attached to the document, with their authors. Comments are easy to overlook when a document is shared, especially if comment display is switched off.",
+      "count": 3,
+      "items": [
+        {
+          "label": "Alan Turing",
+          "value": "2 comments"
+        },
+        {
+          "label": "Grace Hopper",
+          "value": "1 comment"
+        }
+      ],
+      "locations": [
+        "xl/comments1.xml"
+      ]
+    },
+    {
+      "id": "ooxml.rels.external_resources",
+      "check": "external_references",
+      "title": "External resources",
+      "explanation": "References to resources outside the document that are not hyperlinks: attached templates, linked images, linked objects or other workbooks. An application may contact these locations when the document is opened.",
+      "count": 1,
+      "items": [
+        {
+          "label": "Linked workbook",
+          "value": "file:///C:/Users/grace/Documents/budget-2026.xlsx"
+        }
+      ],
+      "locations": [
+        "xl/externalLinks/_rels/externalLink1.xml.rels"
+      ]
+    },
+    {
+      "id": "ooxml.rels.file_paths",
+      "check": "external_references",
+      "title": "Local or network file paths",
+      "explanation": "External references that point to a local drive, a network share or a file URL. Such paths often contain user names, folder structures or server names.",
+      "count": 1,
+      "items": [
+        {
+          "label": "Linked workbook",
+          "value": "file:///C:/Users/grace/Documents/budget-2026.xlsx"
+        }
+      ],
+      "locations": [
+        "xl/externalLinks/_rels/externalLink1.xml.rels"
+      ]
+    },
+    {
+      "id": "ooxml.xlsx.hidden_sheets",
+      "check": "hidden_content",
+      "title": "Hidden worksheets",
+      "explanation": "Worksheets marked hidden or very hidden. Their content is stored in full and can be made visible again.",
+      "count": 2,
+      "items": [
+        {
+          "label": "Salaries (demo)",
+          "value": "hidden"
+        },
+        {
+          "label": "Lookup",
+          "value": "very hidden"
+        }
+      ],
+      "locations": [
+        "xl/workbook.xml"
+      ]
+    }
+  ],
+  "not_inspected": [
+    {
+      "id": "body_text",
+      "description": "The visible text is not searched for names, e-mail addresses, numbers or other personal data."
+    },
+    {
+      "id": "image_metadata",
+      "description": "Images inside the document are not opened, so their own metadata (EXIF, GPS location, camera details, editing history) is not inspected."
+    },
+    {
+      "id": "embedded_object_contents",
+      "description": "Embedded objects and attached files are listed but never opened, executed or parsed; their own metadata is not inspected."
+    },
+    {
+      "id": "macro_code",
+      "description": "Macro projects and scripts are detected by presence only; their code is never read, run or analysed."
+    },
+    {
+      "id": "binary_parts",
+      "description": "Binary parts (printer settings, legacy binary data, fonts) are listed at most; their contents are not decoded."
+    },
+    {
+      "id": "encrypted_documents",
+      "description": "Password-protected documents cannot be inspected without the password, which this tool never asks for."
+    },
+    {
+      "id": "cached_values",
+      "description": "Cached values (for example spreadsheet values copied from linked workbooks or pivot caches) are not examined."
+    }
+  ]
+}

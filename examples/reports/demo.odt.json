@@ -1,0 +1,382 @@
+{
+  "$schema": "https://github.com/jahau/document-privacy-studio/schemas/inspection-report-v1.schema.json",
+  "schema_version": "1.0",
+  "tool": {
+    "name": "document-privacy-studio",
+    "version": "0.1.0"
+  },
+  "document": {
+    "file_name": "demo.odt",
+    "size_bytes": 7049,
+    "sha256": "92bebf25589385a9b2137d19280bcc525dbb403875667d937a35876b26d1ea92",
+    "format": "odt",
+    "format_label": "OpenDocument text"
+  },
+  "status": "complete",
+  "checks": [
+    {
+      "id": "people",
+      "label": "People and identities",
+      "status": "inspected",
+      "findings": 3
+    },
+    {
+      "id": "properties",
+      "label": "Document properties",
+      "status": "inspected",
+      "findings": 6
+    },
+    {
+      "id": "comments",
+      "label": "Comments",
+      "status": "inspected",
+      "findings": 1
+    },
+    {
+      "id": "tracked_changes",
+      "label": "Tracked changes",
+      "status": "inspected",
+      "findings": 2
+    },
+    {
+      "id": "external_references",
+      "label": "External references",
+      "status": "inspected",
+      "findings": 4
+    },
+    {
+      "id": "embedded_objects",
+      "label": "Embedded objects",
+      "status": "inspected",
+      "findings": 0
+    },
+    {
+      "id": "macros",
+      "label": "Macros and scripts",
+      "status": "inspected",
+      "findings": 0
+    },
+    {
+      "id": "hidden_content",
+      "label": "Hidden and easily overlooked content",
+      "status": "inspected",
+      "findings": 2
+    },
+    {
+      "id": "archive",
+      "label": "Archive structure",
+      "status": "inspected",
+      "findings": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "odf.meta.initial_creator",
+      "check": "people",
+      "title": "Initial creator",
+      "explanation": "The name of the person who created the document, as recorded by the application from its user settings.",
+      "value": "Ada Lovelace",
+      "locations": [
+        "meta.xml"
+      ]
+    },
+    {
+      "id": "odf.meta.creator",
+      "check": "people",
+      "title": "Last modified by",
+      "explanation": "The name of the person who last saved the document.",
+      "value": "Charles Babbage",
+      "locations": [
+        "meta.xml"
+      ]
+    },
+    {
+      "id": "odf.meta.printed_by",
+      "check": "people",
+      "title": "Printed by",
+      "explanation": "The name of the person who last printed the document.",
+      "value": "Mary Somerville",
+      "locations": [
+        "meta.xml"
+      ]
+    },
+    {
+      "id": "odf.meta.generator",
+      "check": "properties",
+      "title": "Application and version",
+      "explanation": "The application, and usually its exact version and platform, that last saved the document.",
+      "value": "ExampleOffice/1.0",
+      "locations": [
+        "meta.xml"
+      ]
+    },
+    {
+      "id": "odf.meta.dates",
+      "check": "properties",
+      "title": "Creation, modification and print dates",
+      "explanation": "Timestamps in the document metadata, set by the application.",
+      "items": [
+        {
+          "label": "Created",
+          "value": "2026-02-10T08:30:00"
+        },
+        {
+          "label": "Modified",
+          "value": "2026-02-12T17:05:00"
+        },
+        {
+          "label": "Last printed",
+          "value": "2026-02-11T09:00:00"
+        }
+      ],
+      "locations": [
+        "meta.xml"
+      ]
+    },
+    {
+      "id": "odf.meta.editing_statistics",
+      "check": "properties",
+      "title": "Editing cycles and duration",
+      "explanation": "How many times the document was saved and the total editing time, as recorded by the application.",
+      "items": [
+        {
+          "label": "Editing cycles",
+          "value": "12"
+        },
+        {
+          "label": "Editing duration",
+          "value": "PT3H25M"
+        }
+      ],
+      "locations": [
+        "meta.xml"
+      ]
+    },
+    {
+      "id": "odf.meta.descriptive",
+      "check": "properties",
+      "title": "Title, subject and other descriptive metadata",
+      "explanation": "Descriptive metadata such as title, subject, description, keywords and language. It is not shown in the document body and may have been inherited from a template.",
+      "items": [
+        {
+          "label": "Title",
+          "value": "Meeting notes (demo)"
+        },
+        {
+          "label": "Subject",
+          "value": "Synthetic demo document"
+        },
+        {
+          "label": "Keywords",
+          "value": "demo, synthetic"
+        }
+      ],
+      "locations": [
+        "meta.xml"
+      ]
+    },
+    {
+      "id": "odf.meta.user_defined",
+      "check": "properties",
+      "title": "Custom properties",
+      "explanation": "User-defined metadata fields added by people, templates or extensions.",
+      "count": 1,
+      "items": [
+        {
+          "label": "Project code",
+          "value": "DEMO-0042"
+        }
+      ],
+      "locations": [
+        "meta.xml"
+      ]
+    },
+    {
+      "id": "odf.settings.printer_name",
+      "check": "properties",
+      "title": "Printer name",
+      "explanation": "The name of the printer configured for the document, stored in the document settings.",
+      "value": "Office-Printer-3rd-Floor",
+      "locations": [
+        "settings.xml"
+      ]
+    },
+    {
+      "id": "odf.annotations",
+      "check": "comments",
+      "title": "Comments",
+      "explanation": "Comments (annotations) in the document, with their authors and dates.",
+      "count": 2,
+      "items": [
+        {
+          "label": "Ada Lovelace",
+          "value": "1 comment"
+        },
+        {
+          "label": "Charles Babbage",
+          "value": "1 comment"
+        }
+      ],
+      "locations": [
+        "content.xml"
+      ]
+    },
+    {
+      "id": "odf.settings.record_changes",
+      "check": "tracked_changes",
+      "title": "Change recording is switched on",
+      "explanation": "The document is set to record changes. Future edits will be stored with the editor's name.",
+      "value": "on",
+      "locations": [
+        "settings.xml"
+      ]
+    },
+    {
+      "id": "odf.tracked_changes",
+      "check": "tracked_changes",
+      "title": "Tracked changes",
+      "explanation": "Recorded insertions, deletions and formatting changes that have not been accepted or rejected. Deleted text is still stored in the file, with the author and time of each change.",
+      "count": 2,
+      "items": [
+        {
+          "label": "Deletions",
+          "value": "1"
+        },
+        {
+          "label": "Insertions",
+          "value": "1"
+        },
+        {
+          "label": "Author: Ada Lovelace",
+          "value": "1 change"
+        },
+        {
+          "label": "Author: Charles Babbage",
+          "value": "1 change"
+        }
+      ],
+      "locations": [
+        "content.xml"
+      ]
+    },
+    {
+      "id": "odf.meta.template",
+      "check": "external_references",
+      "title": "Template reference",
+      "explanation": "A reference to the template the document was created from, often a path on the author's computer or network.",
+      "value": "file:///home/ada/Templates/letterhead.ott",
+      "locations": [
+        "meta.xml"
+      ]
+    },
+    {
+      "id": "odf.links.hyperlinks",
+      "check": "external_references",
+      "title": "Hyperlinks",
+      "explanation": "Links to external addresses in the text. Their targets can include tracking parameters, internal addresses or file paths.",
+      "count": 1,
+      "items": [
+        {
+          "label": "https://example.org/minutes?ref=demo",
+          "value": "content.xml"
+        }
+      ],
+      "locations": [
+        "content.xml"
+      ]
+    },
+    {
+      "id": "odf.links.external_resources",
+      "check": "external_references",
+      "title": "External resources",
+      "explanation": "Linked images, objects, sections or templates stored outside the document. An application may load these locations when the document is opened.",
+      "count": 1,
+      "items": [
+        {
+          "label": "Linked image",
+          "value": "../shared/logo.png"
+        }
+      ],
+      "locations": [
+        "content.xml"
+      ]
+    },
+    {
+      "id": "odf.links.file_paths",
+      "check": "external_references",
+      "title": "Local or network file paths",
+      "explanation": "References that point to a local drive, a network share, a file URL or a location relative to where the document was saved. Such paths often contain user names or folder structures.",
+      "count": 2,
+      "items": [
+        {
+          "label": "Template",
+          "value": "file:///home/ada/Templates/letterhead.ott"
+        },
+        {
+          "label": "Linked image",
+          "value": "../shared/logo.png"
+        }
+      ],
+      "locations": [
+        "content.xml",
+        "meta.xml"
+      ]
+    },
+    {
+      "id": "odf.hidden.text",
+      "check": "hidden_content",
+      "title": "Hidden text, paragraphs and sections",
+      "explanation": "Text, paragraphs or sections that are hidden or shown only under a condition. Their content is stored in the file.",
+      "count": 1,
+      "items": [
+        {
+          "label": "Hidden paragraphs",
+          "value": "1"
+        }
+      ],
+      "locations": [
+        "content.xml"
+      ]
+    },
+    {
+      "id": "odf.thumbnail",
+      "check": "hidden_content",
+      "title": "Thumbnail image",
+      "explanation": "A preview image of the first page, saved when the document was last saved. It may not match the current content.",
+      "count": 1,
+      "locations": [
+        "Thumbnails/thumbnail.png"
+      ]
+    }
+  ],
+  "not_inspected": [
+    {
+      "id": "body_text",
+      "description": "The visible text is not searched for names, e-mail addresses, numbers or other personal data."
+    },
+    {
+      "id": "image_metadata",
+      "description": "Images inside the document are not opened, so their own metadata (EXIF, GPS location, camera details, editing history) is not inspected."
+    },
+    {
+      "id": "embedded_object_contents",
+      "description": "Embedded objects and attached files are listed but never opened, executed or parsed; their own metadata is not inspected."
+    },
+    {
+      "id": "macro_code",
+      "description": "Macro projects and scripts are detected by presence only; their code is never read, run or analysed."
+    },
+    {
+      "id": "binary_parts",
+      "description": "Binary parts (printer settings, legacy binary data, fonts) are listed at most; their contents are not decoded."
+    },
+    {
+      "id": "encrypted_documents",
+      "description": "Password-protected documents cannot be inspected without the password, which this tool never asks for."
+    },
+    {
+      "id": "cached_values",
+      "description": "Cached values (for example spreadsheet values copied from linked workbooks or pivot caches) are not examined."
+    }
+  ]
+}

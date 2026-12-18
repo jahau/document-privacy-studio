@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-current-report"
+description = "Enables the current_report command without any pre-configured scope."
+commands.allow = ["current_report"]
+
+[[permission]]
+identifier = "deny-current-report"
+description = "Denies the current_report command without any pre-configured scope."
+commands.deny = ["current_report"]

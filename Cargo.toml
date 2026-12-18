@@ -1,0 +1,34 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/fixtures", "crates/cli", "src-tauri"]
+# `cargo build`, `cargo test` and `cargo clippy` without `--workspace` skip the
+# desktop app, which needs the frontend build and (on Linux) WebKitGTK.
+default-members = ["crates/core", "crates/fixtures", "crates/cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+license = "MIT"
+repository = "https://github.com/jahau/document-privacy-studio"
+
+[workspace.dependencies]
+document-privacy-core = { path = "crates/core" }
+document-privacy-fixtures = { path = "crates/fixtures" }
+quick-xml = "0.42"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.release]
+codegen-units = 1
+lto = true
+strip = "debuginfo"

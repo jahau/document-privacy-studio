@@ -1,0 +1,22 @@
+[package]
+name = "document-privacy-core"
+description = "Read-only inspection of privacy-relevant metadata in DOCX, XLSX, PPTX and ODT files"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+quick-xml.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+document-privacy-fixtures.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,320 @@
+{
+  "$schema": "https://github.com/jahau/document-privacy-studio/schemas/inspection-report-v1.schema.json",
+  "schema_version": "1.0",
+  "tool": {
+    "name": "document-privacy-studio",
+    "version": "0.1.0"
+  },
+  "document": {
+    "file_name": "demo.pptx",
+    "size_bytes": 25417,
+    "sha256": "76235e0fddf3f7d88f170f6945705ebcdc5f9ec951bcae9d07b14adf43ce7440",
+    "format": "pptx",
+    "format_label": "PowerPoint presentation"
+  },
+  "status": "complete",
+  "checks": [
+    {
+      "id": "people",
+      "label": "People and identities",
+      "status": "inspected",
+      "findings": 4
+    },
+    {
+      "id": "properties",
+      "label": "Document properties",
+      "status": "inspected",
+      "findings": 5
+    },
+    {
+      "id": "comments",
+      "label": "Comments",
+      "status": "inspected",
+      "findings": 1
+    },
+    {
+      "id": "tracked_changes",
+      "label": "Tracked changes",
+      "status": "inspected",
+      "findings": 0
+    },
+    {
+      "id": "external_references",
+      "label": "External references",
+      "status": "inspected",
+      "findings": 2
+    },
+    {
+      "id": "embedded_objects",
+      "label": "Embedded objects",
+      "status": "inspected",
+      "findings": 1
+    },
+    {
+      "id": "macros",
+      "label": "Macros and scripts",
+      "status": "inspected",
+      "findings": 0
+    },
+    {
+      "id": "hidden_content",
+      "label": "Hidden and easily overlooked content",
+      "status": "inspected",
+      "findings": 2
+    },
+    {
+      "id": "archive",
+      "label": "Archive structure",
+      "status": "inspected",
+      "findings": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "ooxml.core.creator",
+      "check": "people",
+      "title": "Author",
+      "explanation": "The author field in the document properties. Office applications usually fill it from the user name or account of whoever created the file, and keep it when the file is copied or reused as a template.",
+      "value": "Katherine Johnson",
+      "locations": [
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "id": "ooxml.core.last_modified_by",
+      "check": "people",
+      "title": "Last modified by",
+      "explanation": "The name stored as the last person to save the document. It is updated on every save and can differ from the author.",
+      "value": "Dorothy Vaughan",
+      "locations": [
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "id": "ooxml.app.company",
+      "check": "people",
+      "title": "Company or organisation",
+      "explanation": "An organisation name in the extended document properties, usually taken from the application's or operating system's registration settings.",
+      "value": "Example Flight Research",
+      "locations": [
+        "docProps/app.xml"
+      ]
+    },
+    {
+      "id": "ooxml.people.list",
+      "check": "people",
+      "title": "People list",
+      "explanation": "A list of people kept by the application for comments and tracked changes. Entries can include account identifiers (for example an e-mail address or directory id) in addition to display names.",
+      "count": 2,
+      "items": [
+        {
+          "label": "Dorothy Vaughan",
+          "value": "name only"
+        },
+        {
+          "label": "Katherine Johnson",
+          "value": "name only"
+        }
+      ],
+      "locations": [
+        "ppt/commentAuthors.xml"
+      ]
+    },
+    {
+      "id": "ooxml.core.revision",
+      "check": "properties",
+      "title": "Revision number",
+      "explanation": "A counter that some applications increase on every save. It hints at how often the document was edited.",
+      "value": "12",
+      "locations": [
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "id": "ooxml.core.dates",
+      "check": "properties",
+      "title": "Creation, modification and print dates",
+      "explanation": "Timestamps in the document properties. They are set by the application and can reveal when and in which time zone a document was worked on.",
+      "items": [
+        {
+          "label": "Created",
+          "value": "2026-03-01T09:15:00Z"
+        },
+        {
+          "label": "Modified",
+          "value": "2026-03-04T16:40:00Z"
+        }
+      ],
+      "locations": [
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "id": "ooxml.core.descriptive",
+      "check": "properties",
+      "title": "Title, subject and other descriptive properties",
+      "explanation": "Descriptive properties such as title, subject, keywords, category and status. They are not shown in the document body and may have been inherited from a template or an older version of the file.",
+      "items": [
+        {
+          "label": "Title",
+          "value": "Roadmap (demo)"
+        },
+        {
+          "label": "Subject",
+          "value": "Synthetic demo presentation"
+        },
+        {
+          "label": "Keywords",
+          "value": "demo"
+        }
+      ],
+      "locations": [
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "id": "ooxml.app.application",
+      "check": "properties",
+      "title": "Application and version",
+      "explanation": "The application, and often its exact version, that last saved the document.",
+      "value": "Example Office Slides 1.0",
+      "locations": [
+        "docProps/app.xml"
+      ]
+    },
+    {
+      "id": "ooxml.app.total_editing_time",
+      "check": "properties",
+      "title": "Total editing time",
+      "explanation": "The total number of minutes the document has been open for editing, as recorded by the application.",
+      "value": "95 minutes",
+      "locations": [
+        "docProps/app.xml"
+      ]
+    },
+    {
+      "id": "ooxml.comments",
+      "check": "comments",
+      "title": "Comments",
+      "explanation": "Comments attached to the document, with their authors. Comments are easy to overlook when a document is shared, especially if comment display is switched off.",
+      "count": 2,
+      "items": [
+        {
+          "label": "Dorothy Vaughan",
+          "value": "1 comment"
+        },
+        {
+          "label": "Katherine Johnson",
+          "value": "1 comment"
+        }
+      ],
+      "locations": [
+        "ppt/comments/comment1.xml"
+      ]
+    },
+    {
+      "id": "ooxml.rels.external_resources",
+      "check": "external_references",
+      "title": "External resources",
+      "explanation": "References to resources outside the document that are not hyperlinks: attached templates, linked images, linked objects or other workbooks. An application may contact these locations when the document is opened.",
+      "count": 1,
+      "items": [
+        {
+          "label": "Linked image",
+          "value": "file://fileserver.example/marketing/logo.png"
+        }
+      ],
+      "locations": [
+        "ppt/slides/_rels/slide1.xml.rels"
+      ]
+    },
+    {
+      "id": "ooxml.rels.file_paths",
+      "check": "external_references",
+      "title": "Local or network file paths",
+      "explanation": "External references that point to a local drive, a network share or a file URL. Such paths often contain user names, folder structures or server names.",
+      "count": 1,
+      "items": [
+        {
+          "label": "Linked image",
+          "value": "file://fileserver.example/marketing/logo.png"
+        }
+      ],
+      "locations": [
+        "ppt/slides/_rels/slide1.xml.rels"
+      ]
+    },
+    {
+      "id": "ooxml.embedded.objects",
+      "check": "embedded_objects",
+      "title": "Embedded objects and files",
+      "explanation": "Other files stored inside the document (for example OLE objects, spreadsheets in a presentation or attached packages). They can carry their own content and metadata, which this tool does not open.",
+      "count": 1,
+      "items": [
+        {
+          "label": "Demo_Workbook.xlsx",
+          "value": "9.0 KiB"
+        }
+      ],
+      "locations": [
+        "ppt/embeddings/Demo_Workbook.xlsx"
+      ]
+    },
+    {
+      "id": "ooxml.pptx.hidden_slides",
+      "check": "hidden_content",
+      "title": "Hidden slides",
+      "explanation": "Slides that are skipped in slide shows but stored in full in the file.",
+      "count": 1,
+      "items": [
+        {
+          "label": "slide2.xml",
+          "value": "hidden"
+        }
+      ],
+      "locations": [
+        "ppt/slides/slide2.xml"
+      ]
+    },
+    {
+      "id": "ooxml.pptx.speaker_notes",
+      "check": "hidden_content",
+      "title": "Speaker notes",
+      "explanation": "Slides with speaker notes. Notes are not shown during a presentation but travel with the file.",
+      "count": 1,
+      "locations": [
+        "ppt/notesSlides/notesSlide1.xml"
+      ]
+    }
+  ],
+  "not_inspected": [
+    {
+      "id": "body_text",
+      "description": "The visible text is not searched for names, e-mail addresses, numbers or other personal data."
+    },
+    {
+      "id": "image_metadata",
+      "description": "Images inside the document are not opened, so their own metadata (EXIF, GPS location, camera details, editing history) is not inspected."
+    },
+    {
+      "id": "embedded_object_contents",
+      "description": "Embedded objects and attached files are listed but never opened, executed or parsed; their own metadata is not inspected."
+    },
+    {
+      "id": "macro_code",
+      "description": "Macro projects and scripts are detected by presence only; their code is never read, run or analysed."
+    },
+    {
+      "id": "binary_parts",
+      "description": "Binary parts (printer settings, legacy binary data, fonts) are listed at most; their contents are not decoded."
+    },
+    {
+      "id": "encrypted_documents",
+      "description": "Password-protected documents cannot be inspected without the password, which this tool never asks for."
+    },
+    {
+      "id": "cached_values",
+      "description": "Cached values (for example spreadsheet values copied from linked workbooks or pivot caches) are not examined."
+    }
+  ]
+}
