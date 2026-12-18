@@ -42,12 +42,23 @@ impl Package {
     /// Writes the package as a ZIP archive. `mimetype` (ODF) is stored
     /// uncompressed; everything else is deflated.
     pub fn zip(&self) -> Vec<u8> {
+        self.write(CompressionMethod::Deflated)
+    }
+
+    /// Writes the package without compression. The output is byte-identical on
+    /// every platform (deflate output can differ with the CPU features the
+    /// compressor uses), so the committed demo documents use this form.
+    pub fn zip_stored(&self) -> Vec<u8> {
+        self.write(CompressionMethod::Stored)
+    }
+
+    fn write(&self, compression: CompressionMethod) -> Vec<u8> {
         let mut w = ZipWriter::new(Cursor::new(Vec::new()));
         for (name, content) in &self.parts {
             let method = if name == "mimetype" {
                 CompressionMethod::Stored
             } else {
-                CompressionMethod::Deflated
+                compression
             };
             let options = SimpleFileOptions::default()
                 .compression_method(method)
@@ -403,7 +414,7 @@ pub fn minimal_pptx() -> Package {
 /// The demo presentation: author fields, a hidden slide, speaker notes, legacy
 /// comments, an embedded workbook and a linked image on a network share.
 pub fn demo_pptx() -> Package {
-    let embedded = demo_xlsx().zip();
+    let embedded = demo_xlsx().zip_stored();
     pptx_base(
         r#"<Override PartName="/ppt/notesSlides/notesSlide1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"/><Override PartName="/ppt/commentAuthors.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.commentAuthors+xml"/><Override PartName="/ppt/comments/comment1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.comments+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/><Default Extension="xlsx" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>"#,
         &[("Roadmap (demo)", false), ("Draft pricing (hidden demo slide)", true)],
@@ -525,9 +536,9 @@ pub fn demo_odt() -> Package {
 /// The demo documents with their file names, in a fixed order.
 pub fn demo_documents() -> Vec<(&'static str, Vec<u8>)> {
     vec![
-        ("demo.docx", demo_docx().zip()),
-        ("demo.xlsx", demo_xlsx().zip()),
-        ("demo.pptx", demo_pptx().zip()),
-        ("demo.odt", demo_odt().zip()),
+        ("demo.docx", demo_docx().zip_stored()),
+        ("demo.xlsx", demo_xlsx().zip_stored()),
+        ("demo.pptx", demo_pptx().zip_stored()),
+        ("demo.odt", demo_odt().zip_stored()),
     ]
 }

@@ -1,8 +1,8 @@
 # Privacy inspection: demo.odt
 
 - **Format:** OpenDocument text
-- **Size:** 3001 bytes
-- **SHA-256:** `e78bb6fa1a87742369188458c9b58e6b7b30de4e2883c2b050fdc72df8308e72`
+- **Size:** 7049 bytes
+- **SHA-256:** `92bebf25589385a9b2137d19280bcc525dbb403875667d937a35876b26d1ea92`
 - **Status:** Complete: every check ran
 - **Tool:** document-privacy-studio 0.1.0 (report schema 1.0)
 

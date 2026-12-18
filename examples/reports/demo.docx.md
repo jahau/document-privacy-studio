@@ -1,8 +1,8 @@
 # Privacy inspection: demo.docx
 
 - **Format:** Word document
-- **Size:** 5383 bytes
-- **SHA-256:** `e34e186a089269fc83154deb1ea4ec4b7e7961a98a11355173b93e5e92302290`
+- **Size:** 10270 bytes
+- **SHA-256:** `fe7e2b0f7aa522c456910f147559cf85a292f140ac998152be44a97bcb6c1fc1`
 - **Status:** Complete: every check ran
 - **Tool:** document-privacy-studio 0.1.0 (report schema 1.0)
 
