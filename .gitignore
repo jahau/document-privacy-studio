@@ -1,0 +1,16 @@
+# Build output
+/target/
+/dist/
+/node_modules/
+/src-tauri/gen/
+/src-tauri/target/
+
+# Scratch reports and documents (the committed demo files live in examples/)
+*.privacy-report.*
+
+# IDE and OS files
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
