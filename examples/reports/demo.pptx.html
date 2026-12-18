@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy inspection: demo.pptx</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;margin:0;color:#1b1f24;background:#fff}
+main{max-width:52rem;margin:0 auto;padding:1.5rem}
+h1{font-size:1.5rem;overflow-wrap:anywhere}h2{font-size:1.2rem;margin-top:2rem;border-bottom:1px solid #d0d7de}h3{font-size:1rem;margin:0 0 .25rem}
+dl.meta{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem}dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}
+.disclaimer{background:#f6f8fa;border-left:4px solid #57606a;padding:.75rem 1rem}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.3rem .5rem;border-bottom:1px solid #d0d7de}
+article{border:1px solid #d0d7de;border-radius:6px;padding:.75rem 1rem;margin:.75rem 0}
+.value span,li span{font-weight:600}.rule,.note{color:#57606a;font-size:.9rem}li,p{overflow-wrap:anywhere}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}.disclaimer{background:#161b22;border-color:#8b949e}h2,th,td,article{border-color:#30363d}.rule,.note{color:#8b949e}}
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy inspection: demo.pptx</h1>
+<dl class="meta">
+<dt>Format</dt><dd>PowerPoint presentation</dd>
+<dt>Size</dt><dd>12215 bytes</dd>
+<dt>SHA-256</dt><dd><code>d61b363b262dfa1dd71a1a250b0d2ac72a68e7d04fce86b873d079a910eb50f8</code></dd>
+<dt>Status</dt><dd class="status-complete">Complete: every check ran</dd>
+<dt>Tool</dt><dd>document-privacy-studio 0.1.0 (report schema 1.0)</dd>
+</dl>
+<p class="disclaimer">This report lists metadata and structures that Document Privacy Studio recognises. It is not a guarantee that a document is anonymous or free of personal data: visible text, images and embedded files are not analysed, and formats change. Review the document itself before sharing it.</p>
+<h2>Checks</h2>
+<table>
+<thead><tr><th scope="col">Check</th><th scope="col">Status</th><th scope="col">Findings</th></tr></thead>
+<tbody>
+<tr><td>People and identities</td><td>Inspected</td><td>4</td></tr>
+<tr><td>Document properties</td><td>Inspected</td><td>5</td></tr>
+<tr><td>Comments</td><td>Inspected</td><td>1</td></tr>
+<tr><td>Tracked changes</td><td>Inspected</td><td>0</td></tr>
+<tr><td>External references</td><td>Inspected</td><td>2</td></tr>
+<tr><td>Embedded objects</td><td>Inspected</td><td>1</td></tr>
+<tr><td>Macros and scripts</td><td>Inspected</td><td>0</td></tr>
+<tr><td>Hidden and easily overlooked content</td><td>Inspected</td><td>2</td></tr>
+<tr><td>Archive structure</td><td>Inspected</td><td>0</td></tr>
+</tbody>
+</table>
+<section>
+<h2>People and identities</h2>
+<article>
+<h3>Author</h3>
+<p class="value"><span>Value:</span> Katherine Johnson</p>
+<p>The author field in the document properties. Office applications usually fill it from the user name or account of whoever created the file, and keep it when the file is copied or reused as a template.</p>
+<p class="rule">Rule <code>ooxml.core.creator</code> · found in <code>docProps/core.xml</code></p>
+</article>
+<article>
+<h3>Last modified by</h3>
+<p class="value"><span>Value:</span> Dorothy Vaughan</p>
+<p>The name stored as the last person to save the document. It is updated on every save and can differ from the author.</p>
+<p class="rule">Rule <code>ooxml.core.last_modified_by</code> · found in <code>docProps/core.xml</code></p>
+</article>
+<article>
+<h3>Company or organisation</h3>
+<p class="value"><span>Value:</span> Example Flight Research</p>
+<p>An organisation name in the extended document properties, usually taken from the application&#39;s or operating system&#39;s registration settings.</p>
+<p class="rule">Rule <code>ooxml.app.company</code> · found in <code>docProps/app.xml</code></p>
+</article>
+<article>
+<h3>People list</h3>
+<p class="value"><span>Count:</span> 2</p>
+<ul>
+<li><span>Dorothy Vaughan</span>: name only</li>
+<li><span>Katherine Johnson</span>: name only</li>
+</ul>
+<p>A list of people kept by the application for comments and tracked changes. Entries can include account identifiers (for example an e-mail address or directory id) in addition to display names.</p>
+<p class="rule">Rule <code>ooxml.people.list</code> · found in <code>ppt/commentAuthors.xml</code></p>
+</article>
+</section>
+<section>
+<h2>Document properties</h2>
+<article>
+<h3>Revision number</h3>
+<p class="value"><span>Value:</span> 12</p>
+<p>A counter that some applications increase on every save. It hints at how often the document was edited.</p>
+<p class="rule">Rule <code>ooxml.core.revision</code> · found in <code>docProps/core.xml</code></p>
+</article>
+<article>
+<h3>Creation, modification and print dates</h3>
+<ul>
+<li><span>Created</span>: 2026-03-01T09:15:00Z</li>
+<li><span>Modified</span>: 2026-03-04T16:40:00Z</li>
+</ul>
+<p>Timestamps in the document properties. They are set by the application and can reveal when and in which time zone a document was worked on.</p>
+<p class="rule">Rule <code>ooxml.core.dates</code> · found in <code>docProps/core.xml</code></p>
+</article>
+<article>
+<h3>Title, subject and other descriptive properties</h3>
+<ul>
+<li><span>Title</span>: Roadmap (demo)</li>
+<li><span>Subject</span>: Synthetic demo presentation</li>
+<li><span>Keywords</span>: demo</li>
+</ul>
+<p>Descriptive properties such as title, subject, keywords, category and status. They are not shown in the document body and may have been inherited from a template or an older version of the file.</p>
+<p class="rule">Rule <code>ooxml.core.descriptive</code> · found in <code>docProps/core.xml</code></p>
+</article>
+<article>
+<h3>Application and version</h3>
+<p class="value"><span>Value:</span> Example Office Slides 1.0</p>
+<p>The application, and often its exact version, that last saved the document.</p>
+<p class="rule">Rule <code>ooxml.app.application</code> · found in <code>docProps/app.xml</code></p>
+</article>
+<article>
+<h3>Total editing time</h3>
+<p class="value"><span>Value:</span> 95 minutes</p>
+<p>The total number of minutes the document has been open for editing, as recorded by the application.</p>
+<p class="rule">Rule <code>ooxml.app.total_editing_time</code> · found in <code>docProps/app.xml</code></p>
+</article>
+</section>
+<section>
+<h2>Comments</h2>
+<article>
+<h3>Comments</h3>
+<p class="value"><span>Count:</span> 2</p>
+<ul>
+<li><span>Dorothy Vaughan</span>: 1 comment</li>
+<li><span>Katherine Johnson</span>: 1 comment</li>
+</ul>
+<p>Comments attached to the document, with their authors. Comments are easy to overlook when a document is shared, especially if comment display is switched off.</p>
+<p class="rule">Rule <code>ooxml.comments</code> · found in <code>ppt/comments/comment1.xml</code></p>
+</article>
+</section>
+<section>
+<h2>External references</h2>
+<article>
+<h3>External resources</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>Linked image</span>: file://fileserver.example/marketing/logo.png</li>
+</ul>
+<p>References to resources outside the document that are not hyperlinks: attached templates, linked images, linked objects or other workbooks. An application may contact these locations when the document is opened.</p>
+<p class="rule">Rule <code>ooxml.rels.external_resources</code> · found in <code>ppt/slides/_rels/slide1.xml.rels</code></p>
+</article>
+<article>
+<h3>Local or network file paths</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>Linked image</span>: file://fileserver.example/marketing/logo.png</li>
+</ul>
+<p>External references that point to a local drive, a network share or a file URL. Such paths often contain user names, folder structures or server names.</p>
+<p class="rule">Rule <code>ooxml.rels.file_paths</code> · found in <code>ppt/slides/_rels/slide1.xml.rels</code></p>
+</article>
+</section>
+<section>
+<h2>Embedded objects</h2>
+<article>
+<h3>Embedded objects and files</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>Demo_Workbook.xlsx</span>: 5.1 KiB</li>
+</ul>
+<p>Other files stored inside the document (for example OLE objects, spreadsheets in a presentation or attached packages). They can carry their own content and metadata, which this tool does not open.</p>
+<p class="rule">Rule <code>ooxml.embedded.objects</code> · found in <code>ppt/embeddings/Demo_Workbook.xlsx</code></p>
+</article>
+</section>
+<section>
+<h2>Hidden and easily overlooked content</h2>
+<article>
+<h3>Hidden slides</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>slide2.xml</span>: hidden</li>
+</ul>
+<p>Slides that are skipped in slide shows but stored in full in the file.</p>
+<p class="rule">Rule <code>ooxml.pptx.hidden_slides</code> · found in <code>ppt/slides/slide2.xml</code></p>
+</article>
+<article>
+<h3>Speaker notes</h3>
+<p class="value"><span>Count:</span> 1</p>
+<p>Slides with speaker notes. Notes are not shown during a presentation but travel with the file.</p>
+<p class="rule">Rule <code>ooxml.pptx.speaker_notes</code> · found in <code>ppt/notesSlides/notesSlide1.xml</code></p>
+</article>
+</section>
+<h2>Not inspected by this version</h2>
+<ul>
+<li>The visible text is not searched for names, e-mail addresses, numbers or other personal data.</li>
+<li>Images inside the document are not opened, so their own metadata (EXIF, GPS location, camera details, editing history) is not inspected.</li>
+<li>Embedded objects and attached files are listed but never opened, executed or parsed; their own metadata is not inspected.</li>
+<li>Macro projects and scripts are detected by presence only; their code is never read, run or analysed.</li>
+<li>Binary parts (printer settings, legacy binary data, fonts) are listed at most; their contents are not decoded.</li>
+<li>Password-protected documents cannot be inspected without the password, which this tool never asks for.</li>
+<li>Cached values (for example spreadsheet values copied from linked workbooks or pivot caches) are not examined.</li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jahau/document-privacy-studio/schemas/inspection-report-v1.schema.json",
+  "title": "Document Privacy Studio inspection report",
+  "description": "Report schema version 1.x. Minor versions only add optional properties or enum values; see docs/finding-schema.md.",
+  "type": "object",
+  "required": ["$schema", "schema_version", "tool", "document", "status", "checks", "findings", "not_inspected"],
+  "properties": {
+    "$schema": { "const": "https://github.com/jahau/document-privacy-studio/schemas/inspection-report-v1.schema.json" },
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "document-privacy-studio" },
+        "version": { "type": "string" }
+      }
+    },
+    "document": {
+      "type": "object",
+      "required": ["file_name", "size_bytes", "format", "format_label"],
+      "properties": {
+        "file_name": { "type": "string", "description": "File name only, never the directory." },
+        "size_bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "format": { "enum": ["docx", "xlsx", "pptx", "odt", "unsupported", "unknown"] },
+        "format_label": { "type": "string" }
+      }
+    },
+    "status": { "enum": ["complete", "partial", "unsupported", "failed"] },
+    "status_detail": { "type": "string" },
+    "checks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/check" }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "not_inspected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "checkId": {
+      "enum": [
+        "people",
+        "properties",
+        "comments",
+        "tracked_changes",
+        "external_references",
+        "embedded_objects",
+        "macros",
+        "hidden_content",
+        "archive"
+      ]
+    },
+    "check": {
+      "type": "object",
+      "required": ["id", "label", "status", "findings"],
+      "properties": {
+        "id": { "$ref": "#/$defs/checkId" },
+        "label": { "type": "string" },
+        "status": { "enum": ["inspected", "partial", "not_inspected"] },
+        "findings": { "type": "integer", "minimum": 0 },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["id", "check", "title", "explanation", "locations"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$" },
+        "check": { "$ref": "#/$defs/checkId" },
+        "title": { "type": "string" },
+        "explanation": { "type": "string" },
+        "value": { "type": "string" },
+        "count": { "type": "integer", "minimum": 1 },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "value"],
+            "properties": {
+              "label": { "type": "string" },
+              "value": { "type": "string" }
+            }
+          }
+        },
+        "items_truncated": { "const": true },
+        "locations": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

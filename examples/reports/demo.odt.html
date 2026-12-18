@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy inspection: demo.odt</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;margin:0;color:#1b1f24;background:#fff}
+main{max-width:52rem;margin:0 auto;padding:1.5rem}
+h1{font-size:1.5rem;overflow-wrap:anywhere}h2{font-size:1.2rem;margin-top:2rem;border-bottom:1px solid #d0d7de}h3{font-size:1rem;margin:0 0 .25rem}
+dl.meta{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem}dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}
+.disclaimer{background:#f6f8fa;border-left:4px solid #57606a;padding:.75rem 1rem}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.3rem .5rem;border-bottom:1px solid #d0d7de}
+article{border:1px solid #d0d7de;border-radius:6px;padding:.75rem 1rem;margin:.75rem 0}
+.value span,li span{font-weight:600}.rule,.note{color:#57606a;font-size:.9rem}li,p{overflow-wrap:anywhere}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}.disclaimer{background:#161b22;border-color:#8b949e}h2,th,td,article{border-color:#30363d}.rule,.note{color:#8b949e}}
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy inspection: demo.odt</h1>
+<dl class="meta">
+<dt>Format</dt><dd>OpenDocument text</dd>
+<dt>Size</dt><dd>3001 bytes</dd>
+<dt>SHA-256</dt><dd><code>e78bb6fa1a87742369188458c9b58e6b7b30de4e2883c2b050fdc72df8308e72</code></dd>
+<dt>Status</dt><dd class="status-complete">Complete: every check ran</dd>
+<dt>Tool</dt><dd>document-privacy-studio 0.1.0 (report schema 1.0)</dd>
+</dl>
+<p class="disclaimer">This report lists metadata and structures that Document Privacy Studio recognises. It is not a guarantee that a document is anonymous or free of personal data: visible text, images and embedded files are not analysed, and formats change. Review the document itself before sharing it.</p>
+<h2>Checks</h2>
+<table>
+<thead><tr><th scope="col">Check</th><th scope="col">Status</th><th scope="col">Findings</th></tr></thead>
+<tbody>
+<tr><td>People and identities</td><td>Inspected</td><td>3</td></tr>
+<tr><td>Document properties</td><td>Inspected</td><td>6</td></tr>
+<tr><td>Comments</td><td>Inspected</td><td>1</td></tr>
+<tr><td>Tracked changes</td><td>Inspected</td><td>2</td></tr>
+<tr><td>External references</td><td>Inspected</td><td>4</td></tr>
+<tr><td>Embedded objects</td><td>Inspected</td><td>0</td></tr>
+<tr><td>Macros and scripts</td><td>Inspected</td><td>0</td></tr>
+<tr><td>Hidden and easily overlooked content</td><td>Inspected</td><td>2</td></tr>
+<tr><td>Archive structure</td><td>Inspected</td><td>0</td></tr>
+</tbody>
+</table>
+<section>
+<h2>People and identities</h2>
+<article>
+<h3>Initial creator</h3>
+<p class="value"><span>Value:</span> Ada Lovelace</p>
+<p>The name of the person who created the document, as recorded by the application from its user settings.</p>
+<p class="rule">Rule <code>odf.meta.initial_creator</code> · found in <code>meta.xml</code></p>
+</article>
+<article>
+<h3>Last modified by</h3>
+<p class="value"><span>Value:</span> Charles Babbage</p>
+<p>The name of the person who last saved the document.</p>
+<p class="rule">Rule <code>odf.meta.creator</code> · found in <code>meta.xml</code></p>
+</article>
+<article>
+<h3>Printed by</h3>
+<p class="value"><span>Value:</span> Mary Somerville</p>
+<p>The name of the person who last printed the document.</p>
+<p class="rule">Rule <code>odf.meta.printed_by</code> · found in <code>meta.xml</code></p>
+</article>
+</section>
+<section>
+<h2>Document properties</h2>
+<article>
+<h3>Application and version</h3>
+<p class="value"><span>Value:</span> ExampleOffice/1.0</p>
+<p>The application, and usually its exact version and platform, that last saved the document.</p>
+<p class="rule">Rule <code>odf.meta.generator</code> · found in <code>meta.xml</code></p>
+</article>
+<article>
+<h3>Creation, modification and print dates</h3>
+<ul>
+<li><span>Created</span>: 2026-02-10T08:30:00</li>
+<li><span>Modified</span>: 2026-02-12T17:05:00</li>
+<li><span>Last printed</span>: 2026-02-11T09:00:00</li>
+</ul>
+<p>Timestamps in the document metadata, set by the application.</p>
+<p class="rule">Rule <code>odf.meta.dates</code> · found in <code>meta.xml</code></p>
+</article>
+<article>
+<h3>Editing cycles and duration</h3>
+<ul>
+<li><span>Editing cycles</span>: 12</li>
+<li><span>Editing duration</span>: PT3H25M</li>
+</ul>
+<p>How many times the document was saved and the total editing time, as recorded by the application.</p>
+<p class="rule">Rule <code>odf.meta.editing_statistics</code> · found in <code>meta.xml</code></p>
+</article>
+<article>
+<h3>Title, subject and other descriptive metadata</h3>
+<ul>
+<li><span>Title</span>: Meeting notes (demo)</li>
+<li><span>Subject</span>: Synthetic demo document</li>
+<li><span>Keywords</span>: demo, synthetic</li>
+</ul>
+<p>Descriptive metadata such as title, subject, description, keywords and language. It is not shown in the document body and may have been inherited from a template.</p>
+<p class="rule">Rule <code>odf.meta.descriptive</code> · found in <code>meta.xml</code></p>
+</article>
+<article>
+<h3>Custom properties</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>Project code</span>: DEMO-0042</li>
+</ul>
+<p>User-defined metadata fields added by people, templates or extensions.</p>
+<p class="rule">Rule <code>odf.meta.user_defined</code> · found in <code>meta.xml</code></p>
+</article>
+<article>
+<h3>Printer name</h3>
+<p class="value"><span>Value:</span> Office-Printer-3rd-Floor</p>
+<p>The name of the printer configured for the document, stored in the document settings.</p>
+<p class="rule">Rule <code>odf.settings.printer_name</code> · found in <code>settings.xml</code></p>
+</article>
+</section>
+<section>
+<h2>Comments</h2>
+<article>
+<h3>Comments</h3>
+<p class="value"><span>Count:</span> 2</p>
+<ul>
+<li><span>Ada Lovelace</span>: 1 comment</li>
+<li><span>Charles Babbage</span>: 1 comment</li>
+</ul>
+<p>Comments (annotations) in the document, with their authors and dates.</p>
+<p class="rule">Rule <code>odf.annotations</code> · found in <code>content.xml</code></p>
+</article>
+</section>
+<section>
+<h2>Tracked changes</h2>
+<article>
+<h3>Change recording is switched on</h3>
+<p class="value"><span>Value:</span> on</p>
+<p>The document is set to record changes. Future edits will be stored with the editor&#39;s name.</p>
+<p class="rule">Rule <code>odf.settings.record_changes</code> · found in <code>settings.xml</code></p>
+</article>
+<article>
+<h3>Tracked changes</h3>
+<p class="value"><span>Count:</span> 2</p>
+<ul>
+<li><span>Deletions</span>: 1</li>
+<li><span>Insertions</span>: 1</li>
+<li><span>Author: Ada Lovelace</span>: 1 change</li>
+<li><span>Author: Charles Babbage</span>: 1 change</li>
+</ul>
+<p>Recorded insertions, deletions and formatting changes that have not been accepted or rejected. Deleted text is still stored in the file, with the author and time of each change.</p>
+<p class="rule">Rule <code>odf.tracked_changes</code> · found in <code>content.xml</code></p>
+</article>
+</section>
+<section>
+<h2>External references</h2>
+<article>
+<h3>Template reference</h3>
+<p class="value"><span>Value:</span> file:///home/ada/Templates/letterhead.ott</p>
+<p>A reference to the template the document was created from, often a path on the author&#39;s computer or network.</p>
+<p class="rule">Rule <code>odf.meta.template</code> · found in <code>meta.xml</code></p>
+</article>
+<article>
+<h3>Hyperlinks</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>https://example.org/minutes?ref=demo</span>: content.xml</li>
+</ul>
+<p>Links to external addresses in the text. Their targets can include tracking parameters, internal addresses or file paths.</p>
+<p class="rule">Rule <code>odf.links.hyperlinks</code> · found in <code>content.xml</code></p>
+</article>
+<article>
+<h3>External resources</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>Linked image</span>: ../shared/logo.png</li>
+</ul>
+<p>Linked images, objects, sections or templates stored outside the document. An application may load these locations when the document is opened.</p>
+<p class="rule">Rule <code>odf.links.external_resources</code> · found in <code>content.xml</code></p>
+</article>
+<article>
+<h3>Local or network file paths</h3>
+<p class="value"><span>Count:</span> 2</p>
+<ul>
+<li><span>Template</span>: file:///home/ada/Templates/letterhead.ott</li>
+<li><span>Linked image</span>: ../shared/logo.png</li>
+</ul>
+<p>References that point to a local drive, a network share, a file URL or a location relative to where the document was saved. Such paths often contain user names or folder structures.</p>
+<p class="rule">Rule <code>odf.links.file_paths</code> · found in <code>content.xml</code>, <code>meta.xml</code></p>
+</article>
+</section>
+<section>
+<h2>Hidden and easily overlooked content</h2>
+<article>
+<h3>Hidden text, paragraphs and sections</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>Hidden paragraphs</span>: 1</li>
+</ul>
+<p>Text, paragraphs or sections that are hidden or shown only under a condition. Their content is stored in the file.</p>
+<p class="rule">Rule <code>odf.hidden.text</code> · found in <code>content.xml</code></p>
+</article>
+<article>
+<h3>Thumbnail image</h3>
+<p class="value"><span>Count:</span> 1</p>
+<p>A preview image of the first page, saved when the document was last saved. It may not match the current content.</p>
+<p class="rule">Rule <code>odf.thumbnail</code> · found in <code>Thumbnails/thumbnail.png</code></p>
+</article>
+</section>
+<h2>Not inspected by this version</h2>
+<ul>
+<li>The visible text is not searched for names, e-mail addresses, numbers or other personal data.</li>
+<li>Images inside the document are not opened, so their own metadata (EXIF, GPS location, camera details, editing history) is not inspected.</li>
+<li>Embedded objects and attached files are listed but never opened, executed or parsed; their own metadata is not inspected.</li>
+<li>Macro projects and scripts are detected by presence only; their code is never read, run or analysed.</li>
+<li>Binary parts (printer settings, legacy binary data, fonts) are listed at most; their contents are not decoded.</li>
+<li>Password-protected documents cannot be inspected without the password, which this tool never asks for.</li>
+<li>Cached values (for example spreadsheet values copied from linked workbooks or pivot caches) are not examined.</li>
+</ul>
+</main>
+</body>
+</html>

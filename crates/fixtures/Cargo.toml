@@ -1,0 +1,19 @@
+[package]
+name = "document-privacy-fixtures"
+description = "Synthetic DOCX, XLSX, PPTX and ODT documents with known metadata, for tests and demos"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+zip.workspace = true
+
+[[bin]]
+name = "make-demo-documents"
+path = "src/bin/make-demo-documents.rs"
+
+[lints]
+workspace = true
