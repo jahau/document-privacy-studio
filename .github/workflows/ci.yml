@@ -94,10 +94,251 @@ jobs:
         with:
           command: check advisories bans licenses sources
 
+  notices:
+    name: third-party licence notices (cargo-about)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      # The licence texts of the npm packages bundled into the UI come from node_modules.
+      - run: npm ci
+      - run: cargo install --locked cargo-about --version 0.9.3 --features cli
+      - run: bash scripts/third-party-notices.sh notices
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: document-privacy-studio-third-party-notices
+          path: notices
+          if-no-files-found: error
+          retention-days: 30
+
+  cli:
+    name: CLI release build (${{ matrix.asset }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset: linux-x64
+            target: x86_64-unknown-linux-gnu
+            exe: ""
+            rustflags: ""
+          - os: macos-latest
+            asset: macos-arm64
+            target: aarch64-apple-darwin
+            exe: ""
+            rustflags: ""
+          - os: windows-latest
+            asset: windows-x64
+            target: x86_64-pc-windows-msvc
+            exe: .exe
+            # Link the C runtime statically, so the CLI does not need the Visual C++
+            # Redistributable. (The desktop app gets the same from tauri-build.)
+            rustflags: -C target-feature=+crt-static
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      TARGET: ${{ matrix.target }}
+      BINARY: target/release/document-privacy-inspect${{ matrix.exe }}
+      RUSTFLAGS: ${{ matrix.rustflags }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the runner's Rust host target
+        shell: bash
+        run: |
+          rustc -vV | grep -x "host: $TARGET"
+      - run: cargo build --locked --release -p document-privacy-cli
+      - name: Run the binary on the demo documents
+        shell: bash
+        run: |
+          version=$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version = "\([^"]*\)"$/\1/p' Cargo.toml)
+          test "$("$BINARY" --version)" = "document-privacy-inspect $version"
+          for f in examples/documents/*; do
+            name=$(basename "$f")
+            before=$(git hash-object "$f")
+            "$BINARY" --format json "$f" | cmp - "examples/reports/$name.json"
+            "$BINARY" --format markdown "$f" | cmp - "examples/reports/$name.md"
+            "$BINARY" --format html "$f" | cmp - "examples/reports/$name.html"
+            test "$before" = "$(git hash-object "$f")"
+          done
+          git diff --exit-code -- examples/
+      - name: Check that the C runtime is linked statically (no vcruntime140.dll needed)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          if grep -qia 'vcruntime140' "$BINARY"; then
+            echo "::error::$BINARY imports vcruntime140.dll"
+            exit 1
+          fi
+      - name: Show the newest glibc symbol version the binary needs
+        if: runner.os == 'Linux'
+        run: objdump -T "$BINARY" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -n 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: document-privacy-studio-cli-${{ matrix.asset }}
+          path: ${{ env.BINARY }}
+          if-no-files-found: error
+          retention-days: 30
+
+  bundle:
+    name: desktop bundles (${{ matrix.asset }})
+    needs: notices
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset: linux-x64
+            bundles: appimage,deb
+          - os: macos-latest
+            asset: macos-arm64
+            bundles: dmg
+          - os: windows-latest
+            asset: windows-x64
+            bundles: nsis,msi
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      BUNDLES: ${{ matrix.bundles }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install Tauri system dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
+            libayatana-appindicator3-dev librsvg2-dev build-essential
+      - run: npm ci
+      # The release configuration adds LICENSE and the notices as bundle resources.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: document-privacy-studio-third-party-notices
+          path: target/notices
+      # Unsigned bundles (ad-hoc signature on macOS); no updater artifacts.
+      - run: npx tauri build --config src-tauri/tauri.release.conf.json --bundles "$BUNDLES" -- --locked
+        shell: bash
+      - name: Collect the bundles
+        shell: bash
+        run: |
+          mkdir staging
+          find target/release/bundle -maxdepth 2 -type f \
+            \( -name '*.AppImage' -o -name '*.deb' -o -name '*.dmg' -o -name '*-setup.exe' -o -name '*.msi' \) \
+            -exec cp {} staging/ \;
+          ls -l staging
+      - name: Check the Linux bundles
+        if: runner.os == 'Linux'
+        run: |
+          dpkg-deb --info staging/*.deb
+          dpkg-deb --contents staging/*.deb
+          dpkg-deb --contents staging/*.deb | grep -q '/THIRD-PARTY-LICENSES.html$'
+          dpkg-deb --contents staging/*.deb | grep -q '/LICENSE$'
+          app=target/release/document-privacy-studio
+          echo "Newest glibc symbol version: $(objdump -T "$app" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -n 1)"
+          cp staging/*.AppImage "$RUNNER_TEMP/app.AppImage"
+          chmod +x "$RUNNER_TEMP/app.AppImage"
+          (cd "$RUNNER_TEMP" && ./app.AppImage --appimage-extract > /dev/null)
+          find "$RUNNER_TEMP/squashfs-root" -name THIRD-PARTY-LICENSES.html | grep -q .
+          find "$RUNNER_TEMP/squashfs-root" -name document-privacy-studio -type f | grep -q .
+      - name: Check the macOS bundle
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil verify staging/*.dmg
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" staging/*.dmg
+          app="$RUNNER_TEMP/dmg/Document Privacy Studio.app"
+          ls -lR "$app/Contents"
+          lipo -archs "$app/Contents/MacOS/document-privacy-studio" | grep -qx arm64
+          test -f "$app/Contents/Resources/THIRD-PARTY-LICENSES.html"
+          test -f "$app/Contents/Resources/LICENSE"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign --display --verbose=2 "$app"
+          hdiutil detach "$RUNNER_TEMP/dmg"
+      - name: Check the Windows bundles and start the app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $msi = (Get-Item staging/*.msi).FullName
+          $target = Join-Path $env:RUNNER_TEMP 'msi'
+          $p = Start-Process msiexec.exe -ArgumentList @('/a', "`"$msi`"", '/qn', "TARGETDIR=`"$target`"") -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "msiexec /a exited with $($p.ExitCode)" }
+          $dir = Join-Path $target 'PFiles/Document Privacy Studio'
+          Get-ChildItem $dir | Format-Table Name, Length
+          foreach ($name in 'document-privacy-studio.exe', 'LICENSE', 'THIRD-PARTY-LICENSES.html') {
+            if (-not (Test-Path (Join-Path $dir $name))) { throw "$name is not in the MSI" }
+          }
+          $nsis = (Get-Item staging/*-setup.exe).FullName
+          $list = & 7z l $nsis
+          $list
+          foreach ($name in 'document-privacy-studio.exe', 'LICENSE', 'THIRD-PARTY-LICENSES.html') {
+            if (-not ($list -match [regex]::Escape($name))) { throw "$name is not in the NSIS installer" }
+          }
+          $exe = Join-Path $dir 'document-privacy-studio.exe'
+          if (Select-String -Path $exe -Pattern 'vcruntime140' -SimpleMatch -Quiet) { throw 'the app imports vcruntime140.dll' }
+          # Start the app on a demo document; it must still be running after a few seconds.
+          $app = Start-Process $exe -ArgumentList "`"$((Get-Item examples/documents/demo.docx).FullName)`"" -PassThru
+          Start-Sleep -Seconds 10
+          if ($app.HasExited) { throw "the app exited with $($app.ExitCode)" }
+          Stop-Process -Id $app.Id
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: document-privacy-studio-app-${{ matrix.asset }}
+          path: staging
+          if-no-files-found: error
+          retention-days: 30
+
+  package:
+    name: package release archives
+    needs: [notices, cli, bundle]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: document-privacy-studio-*
+          path: artifacts
+      - run: bash scripts/package-release.sh artifacts dist
+      - name: Check the archives
+        run: |
+          version=$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version = "\([^"]*\)"$/\1/p' Cargo.toml)
+          prefix="document-privacy-studio-cli-$version"
+          tar -tvzf "dist/$prefix-macos-arm64.tar.gz"
+          unzip -Z "dist/$prefix-windows-x64.zip"
+          mkdir extracted
+          tar -xzf "dist/$prefix-linux-x64.tar.gz" -C extracted
+          ls -l "extracted/$prefix"
+          cli="extracted/$prefix/document-privacy-inspect"
+          test "$("$cli" --version)" = "document-privacy-inspect $version"
+          "$cli" --format json examples/documents/demo.odt | cmp - examples/reports/demo.odt.json
+          ls -l dist
+      - name: Check that packaging is reproducible
+        run: |
+          bash scripts/package-release.sh artifacts dist-again
+          cmp dist/SHA256SUMS dist-again/SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-archives
+          path: dist
+          if-no-files-found: error
+          retention-days: 30
+
   ci:
     name: ci
     if: always()
-    needs: [core, frontend, app, dependencies]
+    needs: [core, frontend, app, dependencies, notices, cli, bundle, package]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
