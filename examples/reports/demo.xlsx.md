@@ -1,8 +1,8 @@
 # Privacy inspection: demo.xlsx
 
 - **Format:** Excel workbook
-- **Size:** 5174 bytes
-- **SHA-256:** `97fd03e50b5d6a17e7cb5221bfccfc482299c6b73886b5a68e5750381a304dd1`
+- **Size:** 9231 bytes
+- **SHA-256:** `b65a9ff1ce08ca4a8aaaf7900d4962b370d3cfffedf937a262bb8201de5a4cd5`
 - **Status:** Complete: every check ran
 - **Tool:** document-privacy-studio 0.1.0 (report schema 1.0)
 

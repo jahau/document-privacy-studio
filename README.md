@@ -23,7 +23,7 @@ with a command-line front end. MIT licensed.
 <details>
 <summary>More screenshots</summary>
 
-![Findings for demo.docx: tracked changes per author, change tracking switched on, and a hyperlink with a tracking parameter, each with a neutral explanation, the rule id and the part it was found in](docs/screenshots/findings.png)
+![Findings for demo.docx: custom properties, revision save identifiers and comments per author, each with a neutral explanation, the rule id and the part it was found in](docs/screenshots/findings.png)
 
 ![The same app in a narrow window: the toolbar and the summary stack vertically](docs/screenshots/narrow-window.png)
 
@@ -158,7 +158,8 @@ format, `4` the file could not be inspected.
 [`examples/reports/`](examples/reports) their reports in all three formats. They are generated in
 code by [`crates/fixtures`](crates/fixtures/src/lib.rs); the people are historical figures used as
 obviously fictional sample data, and organisations and hosts use `example` names. The files are
-minimal packages built for the inspector; office applications may ask to repair some of them.
+minimal packages built for the inspector, stored without compression so they are byte-identical on
+every platform; office applications may ask to repair some of them.
 
 ## Report format
 

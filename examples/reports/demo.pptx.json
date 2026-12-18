@@ -7,8 +7,8 @@
   },
   "document": {
     "file_name": "demo.pptx",
-    "size_bytes": 12215,
-    "sha256": "d61b363b262dfa1dd71a1a250b0d2ac72a68e7d04fce86b873d079a910eb50f8",
+    "size_bytes": 25417,
+    "sha256": "76235e0fddf3f7d88f170f6945705ebcdc5f9ec951bcae9d07b14adf43ce7440",
     "format": "pptx",
     "format_label": "PowerPoint presentation"
   },
@@ -253,7 +253,7 @@
       "items": [
         {
           "label": "Demo_Workbook.xlsx",
-          "value": "5.1 KiB"
+          "value": "9.0 KiB"
         }
       ],
       "locations": [

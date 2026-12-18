@@ -1,8 +1,8 @@
 # Privacy inspection: demo.pptx
 
 - **Format:** PowerPoint presentation
-- **Size:** 12215 bytes
-- **SHA-256:** `d61b363b262dfa1dd71a1a250b0d2ac72a68e7d04fce86b873d079a910eb50f8`
+- **Size:** 25417 bytes
+- **SHA-256:** `76235e0fddf3f7d88f170f6945705ebcdc5f9ec951bcae9d07b14adf43ce7440`
 - **Status:** Complete: every check ran
 - **Tool:** document-privacy-studio 0.1.0 (report schema 1.0)
 
@@ -145,7 +145,7 @@ Rule `ooxml.rels.file_paths` · found in `ppt/slides/_rels/slide1.xml.rels`
 
 **Count:** 1
 
-- Demo\_Workbook.xlsx: 5.1 KiB
+- Demo\_Workbook.xlsx: 9.0 KiB
 
 Other files stored inside the document (for example OLE objects, spreadsheets in a presentation or attached packages). They can carry their own content and metadata, which this tool does not open.
 
