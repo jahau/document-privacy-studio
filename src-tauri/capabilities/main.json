@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The main window may call the app's three commands and listen to its events. No file system, dialog, shell, HTTP, updater or other plugin permissions are granted to the webview.",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-open-document",
+    "allow-current-report",
+    "allow-save-report"
+  ]
+}
