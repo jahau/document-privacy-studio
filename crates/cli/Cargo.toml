@@ -1,0 +1,22 @@
+[package]
+name = "document-privacy-cli"
+description = "Command-line front end of Document Privacy Studio: inspect a document and print or save a report"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "document-privacy-inspect"
+path = "src/main.rs"
+
+[dependencies]
+document-privacy-core.workspace = true
+
+[dev-dependencies]
+document-privacy-fixtures.workspace = true
+
+[lints]
+workspace = true
