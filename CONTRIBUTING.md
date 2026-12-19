@@ -48,6 +48,19 @@ documents to the repository or to issues. After changing the fixtures or the rep
 If you change dependencies, run `cargo deny check` and `npm run licenses`, and update
 [docs/license-review.md](docs/license-review.md).
 
+## Release builds
+
+CI builds the CLI and the desktop bundles on every run and packages them, with `SHA256SUMS`, as
+the `release-archives` artifact (`scripts/package-release.sh`). To build the bundles locally the
+way CI does, generate the licence notices first (needs `cargo install --locked cargo-about
+--version 0.9.3 --features cli`):
+
+```console
+npm ci
+bash scripts/third-party-notices.sh target/notices
+npx tauri build --config src-tauri/tauri.release.conf.json
+```
+
 ## Changes to the report
 
 Follow [docs/finding-schema.md](docs/finding-schema.md): minor schema versions only add optional
