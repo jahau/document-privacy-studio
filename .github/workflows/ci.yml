@@ -250,6 +250,11 @@ jobs:
           (cd "$RUNNER_TEMP" && ./app.AppImage --appimage-extract > /dev/null)
           find "$RUNNER_TEMP/squashfs-root" -name THIRD-PARTY-LICENSES.html | grep -q .
           find "$RUNNER_TEMP/squashfs-root" -name document-privacy-studio -type f | grep -q .
+          # The AppImage bundles WebKitGTK and other libraries from the build system.
+          newest=$(find "$RUNNER_TEMP/squashfs-root" -type f \( -name '*.so*' -o -perm -u+x \) \
+            -exec objdump -T {} + 2>/dev/null | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -n 1)
+          echo "Newest glibc symbol version in the AppImage: $newest"
+          find "$RUNNER_TEMP/squashfs-root" -name 'libwebkit2gtk-4.1.so*' | grep .
       - name: Check the macOS bundle
         if: runner.os == 'macOS'
         run: |
