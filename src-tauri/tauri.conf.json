@@ -33,6 +33,8 @@
     "active": true,
     "targets": "all",
     "category": "Utility",
+    "publisher": "Jani Hautanen",
+    "copyright": "Copyright (c) 2026 Jani Hautanen",
     "shortDescription": "Inspect document privacy metadata before sharing",
     "longDescription": "Local-first, read-only inspection of author names, properties, comments, tracked changes, external references, embedded objects and macros in DOCX, XLSX, PPTX and ODT files.",
     "license": "MIT",

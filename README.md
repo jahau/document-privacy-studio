@@ -15,8 +15,9 @@ paths, hidden sheets and more) before you share it.
 Built with Rust and [Tauri 2](https://tauri.app/); the inspection engine is a separate Rust crate
 with a command-line front end. MIT licensed.
 
-> **Status:** first version (MVP), not released yet. There are no prebuilt binaries; build from
-> source as described below.
+> **Status:** first version. Prebuilt, unsigned builds for Windows, macOS and Linux are attached
+> to each [release](https://github.com/jahau/document-privacy-studio/releases); see
+> [Install](#install).
 
 ![The report for demo.docx: file summary, the coverage disclaimer and one tile per check, showing which checks found something and which found nothing](docs/screenshots/overview.png)
 
@@ -98,9 +99,28 @@ Document Privacy Studio is narrower: privacy-relevant findings only, read-only, 
 OOXML and ODT, cross-platform, with explicit "not inspected" states and a versioned JSON schema for
 automation.
 
-## Install and build
+## Install
 
-There are no prebuilt binaries yet. To build from source you need
+Each [release](https://github.com/jahau/document-privacy-studio/releases) has the desktop app
+and the command-line tool for Windows x86-64, macOS on Apple silicon and Linux x86-64, built by
+this repository's CI from the release commit, with a `SHA256SUMS` file:
+
+| Platform | Desktop app | Command-line tool |
+| --- | --- | --- |
+| Windows x86-64 | `document-privacy-studio-VERSION-windows-x64-setup.exe` or `.msi` | `document-privacy-studio-cli-VERSION-windows-x64.zip` |
+| macOS Apple silicon | `document-privacy-studio-VERSION-macos-arm64.dmg` | `document-privacy-studio-cli-VERSION-macos-arm64.tar.gz` |
+| Linux x86-64 (glibc) | `document-privacy-studio-VERSION-linux-x64.AppImage` or `.deb` | `document-privacy-studio-cli-VERSION-linux-x64.tar.gz` |
+
+Check the download against `SHA256SUMS` (`sha256sum --check --ignore-missing SHA256SUMS` on
+Linux, `shasum -a 256 --check --ignore-missing SHA256SUMS` on macOS, `Get-FileHash` in PowerShell).
+The builds are **not code-signed**: Windows SmartScreen may warn on first start (**More info**,
+then **Run anyway**), and on macOS you need to remove the quarantine attribute
+(`xattr -dr com.apple.quarantine "/Applications/Document Privacy Studio.app"`) or allow the app
+under **System Settings → Privacy & Security**. The release notes of each version have the details.
+
+## Build from source
+
+To build from source you need
 [Rust](https://rustup.rs/) 1.92 or newer, [Node.js](https://nodejs.org/) 22.12 or newer, and the
 [Tauri prerequisites](https://tauri.app/start/prerequisites/) for your system (on Windows the
 WebView2 runtime, included in Windows 11; on Linux WebKitGTK 4.1).
