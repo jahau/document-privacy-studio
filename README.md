@@ -1,5 +1,9 @@
 # Document Privacy Studio
 
+[![CI](https://github.com/jahau/document-privacy-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/jahau/document-privacy-studio/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/jahau/document-privacy-studio)](https://github.com/jahau/document-privacy-studio/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A local-first desktop app that shows what a Word, Excel, PowerPoint or OpenDocument text file
 reveals besides its visible content (author names, comments, tracked changes, links to local
 paths, hidden sheets and more) before you share it.
