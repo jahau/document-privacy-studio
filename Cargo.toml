@@ -15,7 +15,7 @@ repository = "https://github.com/jahau/document-privacy-studio"
 [workspace.dependencies]
 document-privacy-core = { path = "crates/core" }
 document-privacy-fixtures = { path = "crates/fixtures" }
-quick-xml = "0.42"
+quick-xml = "0.43"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.11"
