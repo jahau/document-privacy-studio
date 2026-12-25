@@ -52,6 +52,10 @@ generate() { # MANIFEST OUTPUT
         echo "error: cargo-about reported warnings" >&2
         exit 1
     fi
+    # Some crates ship their licence text with CRLF line endings; release files use LF.
+    "$python" -I -c 'import pathlib, sys
+page = pathlib.Path(sys.argv[1])
+page.write_bytes(page.read_bytes().replace(b"\r\n", b"\n"))' "$2"
 }
 
 generate "$root/crates/cli/Cargo.toml" "$out/cli/THIRD-PARTY-LICENSES.html"
